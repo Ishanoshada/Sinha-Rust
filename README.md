@@ -153,3 +153,6 @@ rendered version lives at <https://docs.rs/sinha>.
 ## License
 
 MIT — see [LICENSE](LICENSE). Same license as the Python package.
+
+
+![Views](https://dynamic-repo-badges.vercel.app/svg/count/7/Repository%20Views/sinha)
