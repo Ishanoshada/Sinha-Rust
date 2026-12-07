@@ -1,7 +1,6 @@
 
 # sinha
 
-[![Crates.io](https://img.shields.io/crates/v/sinha.svg)](https://crates.io/crates/sinha)
 [![docs.rs](https://docs.rs/sinha/badge.svg)](https://docs.rs/sinha)
 [![PyPI](https://img.shields.io/pypi/v/Sinha.svg)](https://pypi.org/project/Sinha/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -19,6 +18,15 @@ sponge XOF, hash, MAC, and AEAD wrap produce byte-for-byte identical output
 languages in one system.
 
 ## Installation
+
+## Links
+
+- **crates.io:** <https://crates.io/crates/sinha>
+- **API docs:** <https://docs.rs/sinha>
+- **Source:** <https://github.com/Ishanoshada/Sinha-Rust>
+- **Python package (PyPI):** <https://pypi.org/project/Sinha/>
+- **Python source:** <https://github.com/Ishanoshada/Sinha>
+
 
 ### As a CLI
 
