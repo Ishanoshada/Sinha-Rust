@@ -1,0 +1,36 @@
+[package]
+name = "sinha"
+version = "1.2.0"
+edition = "2021"
+authors = ["Ishan Oshada"]
+description = "Rust port of Sinha: a custom sponge hash/MAC/XOF, Sinhala-letter encoding, memory-hard KDF, AEAD cipher, RSA-OAEP/PSS, and Sinhala-JWT."
+repository = "https://github.com/Ishanoshada/Sinha-Rust"
+homepage = "https://github.com/Ishanoshada/Sinha-Rust"
+readme = "README.md"
+license = "MIT"
+keywords = ["cryptography", "jwt", "aead", "rsa", "sinhala"]
+categories = ["cryptography"]
+rust-version = "1.75"
+exclude = [
+    ".github/**",
+    "scripts/benchmark.py",
+    "benchmark_results.*",
+]
+
+[lib]
+name = "sinha"
+path = "src/lib.rs"
+
+[[bin]]
+name = "sinha"
+path = "src/bin/sinha.rs"
+
+[dependencies]
+num-bigint = "0.4"
+num-traits = "0.2"
+num-integer = "0.1"
+rand = "0.8"
+unicode-normalization = "0.1"
+scrypt = { version = "0.11", default-features = false }
+base64 = "0.22"
+thiserror = "1"
