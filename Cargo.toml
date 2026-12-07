@@ -1,6 +1,6 @@
 [package]
 name = "sinha"
-version = "1.2.0"
+version = "1.2.1"
 edition = "2021"
 authors = ["Ishan Oshada"]
 description = "Rust port of Sinha: a custom sponge hash/MAC/XOF, Sinhala-letter encoding, memory-hard KDF, AEAD cipher, RSA-OAEP/PSS, and Sinhala-JWT."
