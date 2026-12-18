@@ -3,6 +3,8 @@
 
 [![docs.rs](https://docs.rs/sinha/badge.svg)](https://docs.rs/sinha)
 [![PyPI](https://img.shields.io/pypi/v/Sinha.svg)](https://pypi.org/project/Sinha/)
+[![npm](https://img.shields.io/npm/v/@ishanoshada/sinha.svg)](https://www.npmjs.com/package/@ishanoshada/sinha)
+[![Go Reference](https://pkg.go.dev/badge/github.com/Ishanoshada/Sinha-GoLang.svg)](https://pkg.go.dev/github.com/Ishanoshada/Sinha-GoLang)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 
@@ -12,10 +14,10 @@ Sinhala-letter encoding, a memory-hard KDF (ROMix), an authenticated duplex
 cipher, RSA-OAEP/PSS, and a JSON Web Token implementation (Sinhala-JWT).
 
 
-The Rust and Python implementations are wire-compatible: the permutation,
-sponge XOF, hash, MAC, and AEAD wrap produce byte-for-byte identical output
-(see [Known-answer tests](#known-answer-tests)), so you can mix the two
-languages in one system.
+The Rust, Python, Node.js, and Go implementations are wire-compatible: the
+permutation, sponge XOF, hash, MAC, and AEAD wrap produce byte-for-byte
+identical output (see [Known-answer tests](#known-answer-tests)), so you can
+mix languages in one system.
 
 ## Installation
 
@@ -24,8 +26,14 @@ languages in one system.
 - **crates.io:** <https://crates.io/crates/sinha>
 - **API docs:** <https://docs.rs/sinha>
 - **Source:** <https://github.com/Ishanoshada/Sinha-Rust>
+- **Website:** <https://sinha.ishanoshada.com>
+- **Web app:** <https://github.com/Ishanoshada/Sinha-Web>
 - **Python package (PyPI):** <https://pypi.org/project/Sinha/>
 - **Python source:** <https://github.com/Ishanoshada/Sinha>
+- **Node.js package (npm):** <https://www.npmjs.com/package/@ishanoshada/sinha>
+- **Node.js source:** <https://github.com/Ishanoshada/Sinha-Node>
+- **Go package (pkg.go.dev):** <https://pkg.go.dev/github.com/Ishanoshada/Sinha-GoLang>
+- **Go source:** <https://github.com/Ishanoshada/Sinha-GoLang>
 
 
 ### As a CLI
@@ -93,21 +101,25 @@ is **not** a flag-for-flag clone of the original Python `argparse` CLI
 (which has ~30 subcommands). Everything the Python CLI can do is available
 as a library function in `src/`.
 
-## Companion Python package
+## Companion projects
 
-The original `sinha` is a Python package — same algorithms, same wire
-format:
+`sinha` ships in multiple languages against the same wire format. Pick whichever
+fits your stack; they interoperate.
 
-- **PyPI:** <https://pypi.org/project/Sinha/>
-- **Source:** <https://github.com/Ishanoshada/Sinha>
+| Project | CLI install | Library install | Source |
+|---|---|---|---|
+| **Website** | - | - | <https://sinha.ishanoshada.com> |
+| **Web app** | - | - | <https://github.com/Ishanoshada/Sinha-Web> |
+| **Python** | `pip install Sinha` | `pip install Sinha` | <https://github.com/Ishanoshada/Sinha> |
+| **Node.js** | `npm install -g @ishanoshada/sinha` | `npm install @ishanoshada/sinha` | <https://github.com/Ishanoshada/Sinha-Node> |
+| **Go** | `go install github.com/Ishanoshada/Sinha-GoLang/cmd/sinha@latest` | `go get github.com/Ishanoshada/Sinha-GoLang` | <https://github.com/Ishanoshada/Sinha-GoLang> |
+| **Rust** (this crate) | `cargo install sinha` | `cargo add sinha` | <https://github.com/Ishanoshada/Sinha-Rust> |
 
-```sh
-pip install Sinha
-```
-
-Interop is the whole point of the KATs: a token minted by the Python package
-verifies with this Rust crate, and vice versa (modulo the [known
-differences](#known-differences-from-the-python-package)).
+Interop is the whole point of the KATs: a token or ciphertext minted by the Rust
+crate verifies with the Python, Node.js, and Go implementations, and vice versa
+(modulo the [known differences](#known-differences-from-the-python-package)).
+The web build targets the same wire format via WebAssembly, so it consumes and
+produces identical tokens in the browser.
 
 ## Module map (mirrors the Python package)
 
