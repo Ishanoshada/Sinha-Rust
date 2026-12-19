@@ -13,7 +13,6 @@ categories = ["cryptography"]
 rust-version = "1.75"
 exclude = [
     ".github/**",
-    "scripts/benchmark.py",
     "benchmark_results.*",
 ]
 
@@ -24,6 +23,11 @@ path = "src/lib.rs"
 [[bin]]
 name = "sinha"
 path = "src/bin/sinha.rs"
+
+[[bench]]
+name = "benchmark"
+path = "benches/benchmark.rs"
+harness = false
 
 [dependencies]
 num-bigint = "0.4"

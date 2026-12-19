@@ -47,6 +47,10 @@ jobs:
           TOKEN="$(./target/release/sinha jwt-encode "$KEY" "ci-user")"
           ./target/release/sinha jwt-decode "$KEY" "$TOKEN"
 
+      - name: Benchmark suite still runs (quick mode)
+        if: matrix.rust == 'stable'
+        run: cargo bench --locked --bench benchmark -- --quick > /dev/null
+
   # ------------------------------------------------------------------ 2. build
   build:
     name: Check package
@@ -140,13 +144,10 @@ jobs:
 
       - uses: Swatinem/rust-cache@v2
 
-      # Build the same release binary a `cargo install sinha` user would get.
-      - name: Build release binary
-        run: cargo build --release --locked
-
+      # No Python required: the benchmark is a Rust `harness = false` Cargo target.
       - name: Run benchmarks
         run: |
-          python3 scripts/benchmark.py --json benchmark_results.json > benchmark_results.md
+          cargo bench --locked --bench benchmark -- --json benchmark_results.json > benchmark_results.md
           cat benchmark_results.md
 
       - name: Upload benchmark results
@@ -164,14 +165,19 @@ jobs:
         run: |
           gh release view "$TAG" --json body --jq .body > release_body.md
           # Idempotent: replace a previous benchmark block instead of appending a duplicate.
-          python3 - <<'PY'
-          import pathlib, re
-          start, end = "<!-- benchmark:start -->", "<!-- benchmark:end -->"
-          body = pathlib.Path("release_body.md").read_text(encoding="utf-8")
-          bench = pathlib.Path("benchmark_results.md").read_text(encoding="utf-8")
-          body = re.sub(re.escape(start) + r".*?" + re.escape(end), "", body, flags=re.S)
-          body = re.sub(r"(\s*\n---)+\s*$", "", body).rstrip()  # drop separators left by a previous run
-          pathlib.Path("release_notes.md").write_text(
-              f"{body}\n\n---\n\n{start}\n{bench}\n{end}\n", encoding="utf-8")
-          PY
+          perl -0777 -e '
+            my ($body_file, $bench_file, $out_file) = @ARGV;
+            open my $fh, "<:raw", $body_file or die "open $body_file: $!";
+            local $/; my $body = <$fh> // ""; close $fh;
+            open $fh, "<:raw", $bench_file or die "open $bench_file: $!";
+            my $bench = <$fh> // ""; close $fh;
+            $bench =~ s/^\s+|\s+\z//g;
+            $body =~ s/<!-- benchmark:start -->.*?<!-- benchmark:end -->//gs;
+            $body =~ s/(\s*\n---)+\s*\z//;
+            $body =~ s/\s+\z//;
+            my $block = "<!-- benchmark:start -->\n$bench\n<!-- benchmark:end -->";
+            my $notes = length($body) ? "$body\n\n---\n\n$block\n" : "$block\n";
+            open my $out, ">:raw", $out_file or die "open $out_file: $!";
+            print $out $notes; close $out;
+          ' release_body.md benchmark_results.md release_notes.md
           gh release edit "$TAG" --notes-file release_notes.md

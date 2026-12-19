@@ -83,6 +83,24 @@ Python package's test suite (`tests/kat_core.rs`), verifying the permutation,
 sponge XOF, hash, MAC, and AEAD wrap are byte-for-byte identical to the
 original Python implementation.
 
+## Benchmarks
+
+The benchmark suite is a Rust `harness = false` Cargo bench target. It runs
+directly against the library with no Python or extra dependencies, printing
+GitHub-flavoured Markdown (and optionally JSON).
+
+```sh
+cargo bench --bench benchmark                              # full run, Markdown to stdout
+cargo bench --bench benchmark -- --quick                   # CI smoke run (skips 1 MB)
+cargo bench --bench benchmark -- --json benchmark_results.json > benchmark_results.md
+cargo bench --bench benchmark -- --only jwt rsa            # sections: aead kdf rsa jwt
+```
+
+Each operation is warmed up, its loop count is auto-scaled so a timing sample
+lasts at least ~0.2 s, and several samples are taken; the median and best
+sample are reported. It covers AEAD/hashing, KDF/rolling hash/check codes,
+RSA, and Sinhala-JWT.
+
 ## CLI
 
 ```sh
