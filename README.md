@@ -14,7 +14,7 @@ Sinhala-letter encoding, a memory-hard KDF (ROMix), an authenticated duplex
 cipher, RSA-OAEP/PSS, and a JSON Web Token implementation (Sinhala-JWT).
 
 
-The Rust, Python, Node.js, and Go implementations are wire-compatible: the
+The Rust, Python, Node.js, Go, and C++ implementations are wire-compatible: the
 permutation, sponge XOF, hash, MAC, and AEAD wrap produce byte-for-byte
 identical output (see [Known-answer tests](#known-answer-tests)), so you can
 mix languages in one system.
@@ -34,6 +34,8 @@ mix languages in one system.
 - **Node.js source:** <https://github.com/Ishanoshada/Sinha-Node>
 - **Go package (pkg.go.dev):** <https://pkg.go.dev/github.com/Ishanoshada/Sinha-GoLang>
 - **Go source:** <https://github.com/Ishanoshada/Sinha-GoLang>
+- **C++ source:** <https://github.com/Ishanoshada/Sinha-C-plus-plus>
+- **C++ releases:** <https://github.com/Ishanoshada/Sinha-C-plus-plus/releases/latest>
 
 
 ### As a CLI
@@ -114,9 +116,10 @@ fits your stack; they interoperate.
 | **Node.js** | `npm install -g @ishanoshada/sinha` | `npm install @ishanoshada/sinha` | <https://github.com/Ishanoshada/Sinha-Node> |
 | **Go** | `go install github.com/Ishanoshada/Sinha-GoLang/cmd/sinha@latest` | `go get github.com/Ishanoshada/Sinha-GoLang` | <https://github.com/Ishanoshada/Sinha-GoLang> |
 | **Rust** (this crate) | `cargo install sinha` | `cargo add sinha` | <https://github.com/Ishanoshada/Sinha-Rust> |
+| **C++** | Release ZIPs (`sinha.exe` / `sinha`) | Release ZIPs (`sinha.dll` / `libsinha.so` / `libsinha.a`) | <https://github.com/Ishanoshada/Sinha-C-plus-plus> |
 
 Interop is the whole point of the KATs: a token or ciphertext minted by the Rust
-crate verifies with the Python, Node.js, and Go implementations, and vice versa
+crate verifies with the Python, Node.js, Go, and C++ implementations, and vice versa
 (modulo the [known differences](#known-differences-from-the-python-package)).
 The web build targets the same wire format via WebAssembly, so it consumes and
 produces identical tokens in the browser.
